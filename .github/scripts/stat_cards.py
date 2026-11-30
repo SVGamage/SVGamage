@@ -17,6 +17,9 @@ from collections import Counter
 from theme import (AMBER, BLUE, CARD, CYAN, DEPTH, EDGE, GREEN, LIP, MONO, PAD, PURPLE, RED, SLOT, TEXT, TEXT_DIM,
                    TEXT_SOFT, command, esc, glyph, raised, svg, window)
 
+# Left out of the top languages (notebooks are mostly output, not code I wrote).
+HIDDEN_LANGS = {'Jupyter Notebook'}
+
 
 
 # ───────────────────────────── data ─────────────────────────────
@@ -122,6 +125,8 @@ def collect(login):
         if r['primaryLanguage']:
             repos_per_lang[r['primaryLanguage']['name']] += 1
         for e in r['languages']['edges']:
+            if e['node']['name'] in HIDDEN_LANGS:
+                continue
             langs[e['node']['name']] += e['size']
             lang_color[e['node']['name']] = e['node']['color'] or '#8b8b9e'
 
